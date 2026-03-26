@@ -1,7 +1,13 @@
-import http.server, json, os, time
+import os
+from http.server import HTTPServer, BaseHTTPRequestHandler
 
-PORT = int(os.environ.get("PORT", 8000))
-DATA_FILE = '/tmp/commands.json' # No Render, usamos /tmp para escrita temporária
+# O Render injeta a porta automaticamente nesta variável de ambiente
+PORT = int(os.environ.get("PORT", 8000)) 
+
+if __name__ == '__main__':
+    server = HTTPServer(('0.0.0.0', PORT), CommandHandler)
+    print(f"Servidor iniciado na porta {PORT}")
+    server.serve_forever()
 
 def load_data():
     if not os.path.exists(DATA_FILE): 
